@@ -1,0 +1,61 @@
+# Oringinal
+# 0
+# 12/01/2026
+
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Creates an ECPI student VPC across three AZs in us-west-2.
+
+Resources:
+  StudentVPC:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.0.0.0/16
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+      Tags:
+        - Key: Name
+          Value: 'VPC-hyagra3151'
+
+  Subnet1:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref StudentVPC
+      CidrBlock: 10.0.1.0/24
+      AvailabilityZone: us-west-2a
+      MapPublicIpOnLaunch: false
+      Tags:
+        - Key: Name
+          Value: 'VPC-hyagra3151-Subnet1'
+
+  Subnet2:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref StudentVPC
+      CidrBlock: 10.0.2.0/24
+      AvailabilityZone: us-west-2b
+      MapPublicIpOnLaunch: false
+      Tags:
+        - Key: Name
+          Value: 'VPC-hyagra3151-Subnet2'
+
+  Subnet3:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref StudentVPC
+      CidrBlock: 10.0.3.0/24
+      AvailabilityZone: us-west-2c
+      MapPublicIpOnLaunch: false
+      Tags:
+        - Key: Name
+          Value: 'VPC-hyagra3151-Subnet3'
+
+Outputs:
+  VPCId:
+    Description: ID of the created VPC.
+    Value: !Ref StudentVPC
+  VPCName:
+    Description: Name of the created VPC.
+    Value: 'VPC-hyagra3151'
+  Region:
+    Description: Region where the stack is deployed.
+    Value: !Ref 'AWS::Region'
